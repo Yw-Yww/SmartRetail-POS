@@ -2,6 +2,9 @@
 #include <mysql/mysql.h>
 
 #include <cstdlib>
+#include <cstring>
+#include <cmath>
+#include <stdexcept>
 #include <fstream>
 #include <iostream>
 #include <memory>
@@ -156,6 +159,17 @@ int main() {
 
             if (sku.empty() || nama.empty() || satuan.empty() || harga.empty()) {
                 return jsonError(400, "Field tidak boleh kosong");
+            }
+
+            try {
+                std::size_t parsedLength = 0;
+                const double numericPrice = std::stod(harga, &parsedLength);
+                if (parsedLength != harga.size() || !std::isfinite(numericPrice) ||
+                    numericPrice < 0.0 || stokMinimum > 1000000000U) {
+                    return jsonError(400, "Harga atau stok minimum tidak valid");
+                }
+            } catch (const std::exception&) {
+                return jsonError(400, "Harga harus berupa angka yang valid");
             }
 
             auto db = connectDatabase();
