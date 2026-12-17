@@ -5,7 +5,7 @@ Modern Retail Point of Sale System built with **C++ (Crow HTTP API)**, **HTML**,
 ## Project status
 
 - [x] Tahap 1 — Analisis kebutuhan sistem
-- [ ] Tahap 2 — Rancangan arsitektur aplikasi
+- [x] Tahap 2 — Rancangan arsitektur aplikasi
 - [ ] Tahap 3 — Rancangan database dan ERD
 - [ ] Tahap 4 — Struktur folder
 - [ ] Tahap 5 — Pembuatan database MySQL
@@ -28,6 +28,7 @@ Modern Retail Point of Sale System built with **C++ (Crow HTTP API)**, **HTML**,
 ## Dokumentasi
 
 - [Analisis Kebutuhan Sistem](docs/01-analisis-kebutuhan.md)
+- [Rancangan Arsitektur Aplikasi](docs/02-arsitektur-sistem.md)
 
 ## Gambaran fitur
 
