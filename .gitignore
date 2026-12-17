@@ -1,0 +1,15 @@
+# Build output
+backend/build/
+build/
+cmake-build-*/
+
+# Local secrets and environment
+.env
+.env.*
+!.env.example
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
