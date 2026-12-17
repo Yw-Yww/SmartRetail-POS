@@ -7,6 +7,8 @@
 #include <stdexcept>
 #include <fstream>
 #include <iostream>
+#include <iterator>
+#include <utility>
 #include <memory>
 #include <string>
 
@@ -152,7 +154,7 @@ int main() {
             const std::string nama = body["nama"].s();
             const std::string satuan = body["satuan"].s();
             const std::string harga = body["harga_jual"].s();
-            const unsigned int stokMinimum =
+            unsigned int stokMinimum =
                 body.has("stok_minimum")
                     ? static_cast<unsigned int>(body["stok_minimum"].i())
                     : 0U;
@@ -213,7 +215,7 @@ int main() {
             params[3].length = &hargaLength;
 
             params[4].buffer_type = MYSQL_TYPE_LONG;
-            params[4].buffer = const_cast<unsigned int*>(&stokMinimum);
+            params[4].buffer = &stokMinimum;
             params[4].is_unsigned = true;
 
             const bool bound = mysql_stmt_bind_param(statement, params) == 0;
