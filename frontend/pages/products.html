@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produk · SmartRetail POS</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">SmartRetail<span>POS</span></a>
+    <a class="back-link" href="/">← Beranda</a>
+  </header>
+  <main class="container page-content">
+    <div class="page-heading">
+      <p class="eyebrow">INVENTORY</p>
+      <h1>Manajemen Produk</h1>
+      <p class="muted">Tambahkan produk dan lihat data yang tersimpan di database.</p>
+    </div>
+    <section class="panel">
+      <h2>Tambah produk</h2>
+      <form id="addProductForm" class="product-form">
+        <label>SKU
+          <input name="sku" required maxlength="50" placeholder="PRD-001">
+        </label>
+        <label>Nama produk
+          <input name="nama" required maxlength="150" placeholder="Nama produk">
+        </label>
+        <label>Satuan
+          <input name="satuan" required maxlength="30" value="pcs">
+        </label>
+        <label>Harga jual (Rp)
+          <input name="harga_jual" required inputmode="decimal" pattern="[0-9]+([.][0-9]{1,2})?" placeholder="15000.00">
+        </label>
+        <label>Stok minimum
+          <input name="stok_minimum" type="number" min="0" step="1" value="0">
+        </label>
+        <button class="button" type="submit">Simpan produk</button>
+      </form>
+      <p id="formMessage" class="form-message" role="status"></p>
+    </section>
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">DATABASE</p>
+          <h2>Daftar produk</h2>
+        </div>
+        <button id="refreshProducts" class="button button-light" type="button">Muat ulang</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>SKU</th><th>Nama</th><th>Harga jual</th><th>Stok</th></tr></thead>
+          <tbody id="productRows"><tr><td colspan="4">Memuat data...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer>SmartRetail POS · Manajemen Produk</footer>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
